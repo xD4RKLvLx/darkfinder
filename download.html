@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DARK Finder - Herramienta de Ciberseguridad</title>
+  <link rel="icon" type="image/png" href="Images/Logo.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-color: #9370DB;
+      --secondary-color: #8A2BE2;
+      --glow-color: #DA70D6;
+      --bg-color: #0c0a0e;
+      --text-color: #e0e0e0;
+      --header-font: 'Orbitron', sans-serif;
+      --body-font: 'Roboto', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--body-font);
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 0;
+    }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: url('Images/fondomenu.png') no-repeat center center;
+      background-size: cover;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at center, rgba(12, 10, 14, 0.6) 0%, rgba(12, 10, 14, 0.9) 70%, var(--bg-color) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      animation: fadeIn 1.5s ease-out;
+    }
+
+    .hero h1 {
+      font-family: var(--header-font);
+      font-size: 4.5rem;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: white;
+      text-shadow: 0 0 15px var(--primary-color), 0 0 25px var(--primary-color);
+      animation: pulseGlow 4s ease-in-out infinite;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .cta-button {
+      font-family: var(--header-font);
+      background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+      color: white;
+      padding: 18px 40px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: 1px solid rgba(147, 112, 219, 0.5);
+      transition: all 0.3s ease;
+      box-shadow: 0 0 20px rgba(138, 43, 226, 0.5);
+    }
+
+    .cta-button:hover {
+      background: linear-gradient(135deg, var(--primary-color), var(--glow-color));
+      box-shadow: 0 0 35px var(--glow-color);
+      transform: translateY(-5px) scale(1.05);
+    }
+
+    .section {
+      padding: 100px 20px;
+      border-bottom: 1px solid rgba(147, 112, 219, 0.1);
+    }
+
+    .section-title {
+      font-family: var(--header-font);
+      font-size: 2.8rem;
+      text-align: center;
+      margin-bottom: 60px;
+      color: white;
+      text-shadow: 0 0 10px var(--primary-color);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(147, 112, 219, 0.2);
+      border-radius: 15px;
+      padding: 40px 30px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      background: rgba(255, 255, 255, 0.04);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), 0 0 20px rgba(147, 112, 219, 0.3);
+    }
+
+    .feature-card .icon {
+      font-size: 3rem;
+      color: var(--primary-color);
+      margin-bottom: 25px;
+      text-shadow: 0 0 15px var(--primary-color);
+    }
+
+    .feature-card h3 {
+      font-family: var(--header-font);
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: white;
+    }
+
+    .feature-card p {
+      font-size: 1rem;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .about-content {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .about-text {
+      flex: 1;
+    }
+
+    .about-text p {
+      margin-bottom: 20px;
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+
+    .about-image {
+      flex: 1;
+      text-align: center;
+    }
+
+    .about-image img {
+      max-width: 80%;
+      border-radius: 50%;
+      box-shadow: 0 0 50px rgba(147, 112, 219, 0.4);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .final-cta {
+      text-align: center;
+      background: linear-gradient(rgba(12, 10, 14, 0.9), rgba(12, 10, 14, 1)), url('Images/fondomenu.png') no-repeat center center;
+      background-size: cover;
+    }
+
+    .final-cta .section-title {
+      font-size: 2.5rem;
+    }
+
+    .final-cta p {
+      font-size: 1.1rem;
+      max-width: 500px;
+      margin: 0 auto 40px;
+    }
+
+    .download-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(147, 112, 219, 0.2);
+      border-radius: 15px;
+      padding: 30px;
+      width: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .download-card:hover {
+      transform: translateY(-10px);
+      background: rgba(147, 112, 219, 0.05);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 25px rgba(147, 112, 219, 0.4);
+    }
+
+    .download-card .icon {
+      font-size: 3rem;
+      color: var(--primary-color);
+      margin-bottom: 20px;
+      text-shadow: 0 0 15px var(--primary-color);
+    }
+
+    .footer {
+      background-color: #080609;
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.5);
+      border-top: 1px solid rgba(147, 112, 219, 0.1);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { text-shadow: 0 0 15px var(--primary-color), 0 0 25px var(--primary-color); }
+      50% { text-shadow: 0 0 25px var(--glow-color), 0 0 40px var(--glow-color); }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .hidden {
+      opacity: 0;
+      filter: blur(5px);
+      transform: translateY(50px);
+      transition: all 1s;
+    }
+
+    .show {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+
+    .feature-card:nth-child(2) { transition-delay: 200ms; }
+    .feature-card:nth-child(3) { transition-delay: 400ms; }
+
+    .social-links {
+      margin-bottom: 20px;
+    }
+
+    .social-icon {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: rgba(147, 112, 219, 0.1);
+      border: 1px solid rgba(147, 112, 219, 0.3);
+      color: var(--primary-color);
+      font-size: 1.5rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(147, 112, 219, 0.2);
+      animation: socialPulse 4s ease-in-out infinite;
+    }
+
+    .social-icon:hover {
+      background-color: var(--primary-color);
+      color: white;
+      transform: scale(1.1) translateY(-5px);
+      box-shadow: 0 0 25px var(--primary-color);
+      animation-play-state: paused;
+    }
+
+    @media (max-width: 992px) {
+      .hero h1 { font-size: 3.5rem; }
+      .section-title { font-size: 2.2rem; }
+      .about-content { flex-direction: column; }
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.5rem; }
+      .hero p { font-size: 1rem; }
+      .cta-button { padding: 15px 30px; }
+      .section-title { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-content">
+      <h1>DARK FINDER</h1>
+      <p>La herramienta de ciberseguridad definitiva para realizar consultas avanzadas en bases de datos filtradas. Protege, investiga y mantente un paso por delante.</p>
+      <a href="#download" class="cta-button">Descargar Ahora</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="section">
+      <div class="container about-content hidden">
+        <div class="about-text">
+          <h2 class="section-title" style="text-align: left; margin-bottom: 30px;">¿Qué es DARK Finder?</h2>
+          <p>DARK Finder es una aplicación de escritorio diseñada para profesionales de la seguridad y entusiastas que necesitan una forma rápida y segura de investigar información en grandes volúmenes de datos filtrados (leaks).</p>
+          <p>Nuestra plataforma te permite realizar búsquedas complejas, correlacionar datos y obtener inteligencia valiosa, todo a través de una interfaz intuitiva y con la garantía de que tus consultas se manejan de forma segura.</p>
+        </div>
+        <div class="about-image">
+          <img src="Images/Logo.png" alt="Logo de DARK Finder">
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <h2 class="section-title">Características Principales</h2>
+        <div class="features-grid">
+          <div class="feature-card hidden">
+            <div class="icon"><i class="fas fa-bolt"></i></div>
+            <h3>Búsqueda Rápida</h3>
+            <p>Nuestro motor de búsqueda optimizado te permite consultar millones de registros en segundos, entregando los resultados que necesitas sin esperas.</p>
+          </div>
+          <div class="feature-card hidden">
+            <div class="icon"><i class="fas fa-shield-alt"></i></div>
+            <h3>Seguridad Robusta</h3>
+            <p>Con autenticación por token, verificación de IP y contraseñas hasheadas con bcrypt, tu acceso y tus datos están siempre protegidos.</p>
+          </div>
+          <div class="feature-card hidden">
+            <div class="icon"><i class="fas fa-crosshairs"></i></div>
+            <h3>Consultas Precisas</h3>
+            <p>Filtra por nombre de usuario, IP y otros campos específicos para acotar tu investigación y encontrar exactamente lo que buscas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section final-cta">
+      <div class="container hidden">
+        <h2 class="section-title">Toma el Control de la Información</h2>
+        <p>Descarga la última versión de DARK Finder y DARK Client. Empieza a investigar de forma segura y eficiente hoy mismo.</p>
+        <div class="downloads-container" style="display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; margin-top: 40px;">
+            <div class="download-card">
+              <div class="icon"><i class="fas fa-search"></i></div>
+              <h3>DARK Finder</h3>
+              <p style="margin-bottom: 30px; flex-grow: 1;">La herramienta de escritorio para análisis e investigación.</p>
+              <a href="#" class="cta-button" style="font-size: 0.9rem; padding: 15px 30px;">
+                <i class="fas fa-download"></i>&nbsp; Descargar
+              </a>
+            </div>
+            <div class="download-card">
+              <div class="icon"><i class="fas fa-ghost"></i></div>
+              <h3>DARK Client</h3>
+              <p style="margin-bottom: 30px; flex-grow: 1;">Cliente modificado con características y optimizaciones únicas.</p>
+              <a href="#" class="cta-button" style="font-size: 0.9rem; padding: 15px 30px;"><!-- Reemplaza # con tu enlace -->
+                <i class="fas fa-download"></i>&nbsp; Descargar
+              </a>
+            </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="social-links">
+      <a href="https://discord.gg/TU_INVITACION" target="_blank" class="social-icon" aria-label="Discord" title="Unete a nuestro Discord"><i class="fab fa-discord"></i></a>
+    </div>
+    <p>&copy; 2024 DARK Project. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        } else {
+        }
+      });
+    });
+
+    const hiddenElements = document.querySelectorAll('.hidden');
+    hiddenElements.forEach((el) => observer.observe(el));
+  </script>
+
+</body>
+</html>
